@@ -11,9 +11,18 @@ npm run dev
 
 ## Evenementen toevoegen
 
-Voorlopig staan de evenementen in `src/data/events.json` (velden: zie `src/types.ts`), met titel en beschrijving in het Engels (`_en`) en Georgisch (`_ka`).
-Later komen ze uit een Supabase-database (schema: `supabase/schema.sql`).
+De evenementen staan in Supabase, in de tabel `events` (schema: `supabase/schema.sql`).
+Toevoegen: Supabase-dashboard → **Table Editor** → `events` → **Insert row**.
+
+- `category`: `sport` of `culture`
+- `subcategory`: bv. `football`, `rugby`, `basketball`, `wrestling`, `judo`, `concert`, `dance`, `theatre`, `exhibition`, `festival` (zie `src/i18n.ts`)
+- `title_en` / `title_ka` en `description_en` / `description_ka`: tekst in het Engels en Georgisch
+- `start`: datum en tijd, bv. `2027-03-26 20:45+01`
+- `country`: landcode, bv. `BE`, `FR`, `DE`, `NL`
+- `lat` / `lng`: coördinaten (rechtsklik op een plek in Google Maps om ze te kopiëren)
+
+Alleen evenementen in de toekomst worden getoond.
 
 ## Stack
 
-React + TypeScript + Vite, kaart met Leaflet en OpenStreetMap.
+React + TypeScript + Vite, kaart met Leaflet en OpenStreetMap, data uit Supabase.

@@ -11,6 +11,8 @@ export const UI = {
     location: 'View location / directions',
     moreInfo: 'More info / tickets',
     noEvents: 'No upcoming events.',
+    loading: 'Loading events…',
+    loadError: 'Could not load events. Please try again later.',
     filterLabel: 'Filter by category',
   },
   ka: {
@@ -23,6 +25,8 @@ export const UI = {
     location: 'ადგილმდებარეობა / მარშრუტი',
     moreInfo: 'მეტი ინფორმაცია / ბილეთები',
     noEvents: 'მომავალი ღონისძიებები არ არის.',
+    loading: 'ღონისძიებები იტვირთება…',
+    loadError: 'ღონისძიებების ჩატვირთვა ვერ მოხერხდა. გთხოვთ, სცადოთ მოგვიანებით.',
     filterLabel: 'კატეგორიის მიხედვით გაფილტვრა',
   },
 } satisfies Record<Lang, Record<string, string>>;

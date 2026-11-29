@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import rawEvents from './data/events.json';
+import { fetchUpcomingEvents } from './supabase';
 import type { EventCategory, GeorgianEvent, Lang } from './types';
 import {
   UI,
@@ -13,8 +13,6 @@ import {
   saveLang,
   subcategoryLabel,
 } from './i18n';
-
-const events = rawEvents as GeorgianEvent[];
 
 const COLORS: Record<EventCategory, string> = {
   sport: '#c8102e', // Georgian red
@@ -37,7 +35,21 @@ export default function App() {
   const [lang, setLang] = useState<Lang>(initialLang);
   const [filter, setFilter] = useState<Filter>('all');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [events, setEvents] = useState<GeorgianEvent[]>([]);
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const t = UI[lang];
+
+  useEffect(() => {
+    fetchUpcomingEvents()
+      .then((data) => {
+        setEvents(data);
+        setStatus('ready');
+      })
+      .catch((err) => {
+        console.error(err);
+        setStatus('error');
+      });
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -62,13 +74,10 @@ export default function App() {
     };
   }, [lang]);
 
-  const upcoming = useMemo(() => {
-    const now = Date.now();
-    return events
-      .filter((e) => new Date(e.start).getTime() >= now)
-      .filter((e) => filter === 'all' || e.category === filter)
-      .sort((a, b) => a.start.localeCompare(b.start));
-  }, [filter]);
+  const upcoming = useMemo(
+    () => events.filter((e) => filter === 'all' || e.category === filter),
+    [events, filter],
+  );
 
   const selected = upcoming.find((e) => e.id === selectedId) ?? null;
 
@@ -124,7 +133,9 @@ export default function App() {
           </article>
         ) : (
           <ul className="list">
-            {upcoming.length === 0 && <li className="empty">{t.noEvents}</li>}
+            {status === 'loading' && <li className="empty">{t.loading}</li>}
+            {status === 'error' && <li className="empty">{t.loadError}</li>}
+            {status === 'ready' && upcoming.length === 0 && <li className="empty">{t.noEvents}</li>}
             {upcoming.map((e) => (
               <li key={e.id}>
                 <button onClick={() => setSelectedId(e.id)}>

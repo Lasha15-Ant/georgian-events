@@ -20,5 +20,5 @@ export interface GeorgianEvent {
   lat: number;
   lng: number;
   /** Tickets or official info */
-  url?: string;
+  url?: string | null;
 }
