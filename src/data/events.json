@@ -1,0 +1,68 @@
+[
+  {
+    "id": "ex-1",
+    "title": "VOORBEELD: Georgië – interland voetbal",
+    "category": "sport",
+    "subcategory": "Voetbal",
+    "start": "2027-03-26T20:45:00+01:00",
+    "venue": "Koning Boudewijnstadion",
+    "city": "Brussel",
+    "country": "België",
+    "lat": 50.8955,
+    "lng": 4.3341,
+    "description": "Voorbeeldevenement om de kaart te testen. Vervang dit door echte wedstrijden van de Georgische nationale ploeg.",
+    "url": "https://example.com"
+  },
+  {
+    "id": "ex-2",
+    "title": "VOORBEELD: Lelos – rugbywedstrijd",
+    "category": "sport",
+    "subcategory": "Rugby",
+    "start": "2027-02-14T15:00:00+01:00",
+    "venue": "Stade de France",
+    "city": "Parijs",
+    "country": "Frankrijk",
+    "lat": 48.9245,
+    "lng": 2.3602,
+    "description": "Voorbeeldevenement. Hier komt informatie over de wedstrijd, tickets en ontmoetingsplek voor supporters."
+  },
+  {
+    "id": "ex-3",
+    "title": "VOORBEELD: Georgisch polyfoon koorconcert",
+    "category": "cultuur",
+    "subcategory": "Concert",
+    "start": "2027-04-10T19:30:00+02:00",
+    "venue": "Concertgebouw",
+    "city": "Amsterdam",
+    "country": "Nederland",
+    "lat": 52.3563,
+    "lng": 4.8790,
+    "description": "Voorbeeldevenement. Traditionele Georgische polyfone zang (UNESCO immaterieel erfgoed)."
+  },
+  {
+    "id": "ex-4",
+    "title": "VOORBEELD: Georgische dansvoorstelling",
+    "category": "cultuur",
+    "subcategory": "Dans",
+    "start": "2027-05-02T20:00:00+02:00",
+    "venue": "Tempodrom",
+    "city": "Berlijn",
+    "country": "Duitsland",
+    "lat": 52.5010,
+    "lng": 13.3820,
+    "description": "Voorbeeldevenement. Een avond met traditionele Georgische dans."
+  },
+  {
+    "id": "ex-5",
+    "title": "VOORBEELD: Georgisch wijn- en foodfestival",
+    "category": "cultuur",
+    "subcategory": "Festival",
+    "start": "2027-06-12T12:00:00+02:00",
+    "venue": "Stadspark",
+    "city": "Antwerpen",
+    "country": "België",
+    "lat": 51.2135,
+    "lng": 4.4136,
+    "description": "Voorbeeldevenement. Georgische wijn, khachapuri, muziek en ontmoeting met de diaspora."
+  }
+]
