@@ -40,6 +40,7 @@ export const SUBCATEGORIES: Record<string, Record<Lang, string>> = {
   concert: { en: 'Concert', ka: 'კონცერტი' },
   dance: { en: 'Dance', ka: 'ცეკვა' },
   theatre: { en: 'Theatre', ka: 'თეატრი' },
+  opera: { en: 'Opera', ka: 'ოპერა' },
   exhibition: { en: 'Exhibition', ka: 'გამოფენა' },
   festival: { en: 'Festival', ka: 'ფესტივალი' },
 };
