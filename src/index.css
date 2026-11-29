@@ -4,7 +4,7 @@
   --muted: #6b6b76;
   --line: #e4e4ea;
   --accent: #c8102e;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Georgian', 'Sylfaen', sans-serif;
   color: var(--fg);
   background: var(--bg);
 }
@@ -53,3 +53,10 @@ h1 { font-size: 1.3rem; margin: 0; }
   .layout { flex-direction: column-reverse; }
   .sidebar { width: 100%; height: 50%; border-right: none; border-top: 1px solid var(--line); padding: 16px; }
 }
+
+.lang { display: flex; gap: 4px; justify-content: flex-end; margin-bottom: 8px; }
+.lang button {
+  border: 1px solid var(--line); background: none; padding: 3px 10px;
+  border-radius: 6px; cursor: pointer; font: inherit; font-size: .85rem;
+}
+.lang button.active { background: var(--fg); border-color: var(--fg); color: #fff; }

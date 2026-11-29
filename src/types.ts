@@ -1,19 +1,24 @@
-export type EventCategory = 'sport' | 'cultuur';
+export type Lang = 'en' | 'ka';
+
+export type EventCategory = 'sport' | 'culture';
 
 export interface GeorgianEvent {
   id: string;
-  title: string;
   category: EventCategory;
-  /** Bv. "Voetbal", "Rugby", "Concert", "Dans", "Festival" */
+  /** Key from SUBCATEGORIES in i18n.ts, e.g. "football", "rugby", "concert" */
   subcategory: string;
-  /** ISO-datum met tijd, bv. "2027-03-21T20:45:00+01:00" */
+  title_en: string;
+  title_ka: string;
+  description_en: string;
+  description_ka: string;
+  /** ISO date-time, e.g. "2027-03-21T20:45:00+01:00" */
   start: string;
   venue: string;
   city: string;
+  /** ISO 3166 country code, e.g. "BE" — the name is translated automatically */
   country: string;
   lat: number;
   lng: number;
-  description: string;
-  /** Link naar tickets of officiële info */
+  /** Tickets or official info */
   url?: string;
 }

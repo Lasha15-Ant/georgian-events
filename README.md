@@ -11,8 +11,8 @@ npm run dev
 
 ## Evenementen toevoegen
 
-Voorlopig staan de evenementen in `src/data/events.json` (velden: zie `src/types.ts`).
-Later komen ze uit een Supabase-database.
+Voorlopig staan de evenementen in `src/data/events.json` (velden: zie `src/types.ts`), met titel en beschrijving in het Engels (`_en`) en Georgisch (`_ka`).
+Later komen ze uit een Supabase-database (schema: `supabase/schema.sql`).
 
 ## Stack
 
