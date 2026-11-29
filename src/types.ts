@@ -13,6 +13,8 @@ export interface GeorgianEvent {
   description_ka: string;
   /** ISO date-time, e.g. "2027-03-21T20:45:00+01:00" */
   start: string;
+  /** True when only the date is known; the site then hides the time */
+  time_tbc?: boolean;
   venue: string;
   city: string;
   /** ISO 3166 country code, e.g. "BE" — the name is translated automatically */

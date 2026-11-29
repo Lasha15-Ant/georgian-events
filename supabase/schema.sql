@@ -8,6 +8,7 @@ create table public.events (
   description_en text not null default '',
   description_ka text not null default '',
   start          timestamptz not null,
+  time_tbc       boolean not null default false,  -- true = time not known yet, show date only
   venue          text not null,
   city           text not null,
   country        char(2) not null,       -- ISO code: BE, FR, DE, NL, ...

@@ -69,7 +69,17 @@ export default function App() {
     });
     const dn = new Intl.DisplayNames([locale], { type: 'region' });
     return {
-      dateFmt: (iso: string) => df.format(new Date(iso)),
+      // Events whose time is not known yet are stored at 12:00 UTC on their date and shown as date only.
+      dateFmt: (e: GeorgianEvent) =>
+        e.time_tbc
+          ? new Intl.DateTimeFormat(locale, {
+              weekday: 'short',
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+              timeZone: 'UTC',
+            }).format(new Date(e.start))
+          : df.format(new Date(e.start)),
       countryName: (code: string) => dn.of(code) ?? code,
     };
   }, [lang]);
@@ -113,7 +123,7 @@ export default function App() {
               {subcategoryLabel(selected.subcategory, lang)}
             </span>
             <h2>{eventTitle(selected, lang)}</h2>
-            <p className="when">{dateFmt(selected.start)}</p>
+            <p className="when">{dateFmt(selected)}</p>
             <p className="where">
               {selected.venue}, {selected.city} ({countryName(selected.country)})
             </p>
@@ -143,7 +153,7 @@ export default function App() {
                   <span>
                     <strong>{eventTitle(e, lang)}</strong>
                     <small>
-                      {dateFmt(e.start)} · {e.city}
+                      {dateFmt(e)} · {e.city}
                     </small>
                   </span>
                 </button>
@@ -169,7 +179,7 @@ export default function App() {
               <Popup>
                 <strong>{eventTitle(e, lang)}</strong>
                 <br />
-                {dateFmt(e.start)}
+                {dateFmt(e)}
                 <br />
                 {e.venue}, {e.city}
               </Popup>
