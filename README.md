@@ -21,6 +21,8 @@ Toevoegen: Supabase-dashboard → **Table Editor** → `events` → **Insert row
 - `country`: landcode, bv. `BE`, `FR`, `DE`, `NL`
 - `lat` / `lng`: coördinaten (rechtsklik op een plek in Google Maps om ze te kopiëren)
 
+Meerdere tegelijk: vul `supabase/events-template.csv` aan (bv. in Google Sheets) en importeer via **Insert → Import data from CSV**.
+
 Alleen evenementen in de toekomst worden getoond.
 
 ## Stack
